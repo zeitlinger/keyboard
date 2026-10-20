@@ -21,6 +21,8 @@ ${magicCycleData}
 // Combo components like KC_C from P=KC_C+KC_X are never recorded — only KC_P is.
 static uint16_t prev_keycode = KC_NO;
 static uint16_t last_keycode = KC_NO;
+static bool prev_keycode_is_adaptive = false;
+static bool last_keycode_is_adaptive = false;
 static uint16_t last_magic_trigger = KC_NO;
 static uint16_t last_magic_repeat_keycode = KC_NO;
 static uint16_t magic_repeat_keycode = KC_NO;
@@ -65,7 +67,9 @@ ${magicRepeats}
 static void remember_real_keycode(uint16_t keycode) {
     keycode = maybe_shift_letter_keycode(keycode);
     prev_keycode = last_keycode;
+    prev_keycode_is_adaptive = last_keycode_is_adaptive;
     last_keycode = keycode;
+    last_keycode_is_adaptive = false;
     last_magic_trigger = KC_NO;
     last_magic_repeat_keycode = KC_NO;
 #ifdef TRACE_LOGIC
@@ -83,6 +87,8 @@ static void remember_real_keycode(uint16_t keycode) {
 // keycode that can safely be used as adaptive context for the next key.
 static void clear_last_keycode(void) {
     last_keycode = KC_NO;
+    prev_keycode_is_adaptive = false;
+    last_keycode_is_adaptive = false;
     last_magic_trigger = KC_NO;
     last_magic_repeat_keycode = KC_NO;
     set_last_keycode(KC_NO);
@@ -93,6 +99,7 @@ static void clear_last_keycode(void) {
 
 bool tap(uint16_t keycode) {
     tap_code16(keycode);
+    last_keycode_is_adaptive = false;
     set_last_keycode(keycode);
     return false;
 }
@@ -108,6 +115,7 @@ bool tap_adaptive(uint16_t pressed_keycode, uint16_t output_keycode) {
     SEND_STRING("]");
 #endif
     last_keycode = output_keycode;
+    last_keycode_is_adaptive = true;
     tap_code16(output_keycode);
     set_last_keycode(output_keycode);
     return false;
@@ -175,7 +183,9 @@ ${magic}
     last_magic_trigger = keycode;
     last_magic_repeat_keycode = magic_repeat_keycode;
     prev_keycode = last_keycode;
+    prev_keycode_is_adaptive = last_keycode_is_adaptive;
     last_keycode = magic_remembered_keycode;
+    last_keycode_is_adaptive = false;
     set_last_keycode(magic_remembered_keycode);
     return false;
 }
@@ -197,7 +207,7 @@ bool process_record_generated(uint16_t keycode, keyrecord_t *record) {
         // Adaptive keys: runs after combo resolution in process_record_user,
         // so combo components are suppressed and prev_keycode reflects the
         // resolved combo keycode (e.g. KC_P not KC_C).
-        if (${adaptivesEnabled}) {
+        if (${adaptivesEnabled} && !prev_keycode_is_adaptive) {
             uint16_t adaptive_prev_keycode = unshift_letter_keycode(prev_keycode);
             switch (keycode) {
 ${adaptives}
