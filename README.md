@@ -386,7 +386,7 @@ Cell = what to emit.
 |   n    |     r     |     h      |          |    only     |   anything    |     p      |         | understand |    won't    |    x     |         |
 |   p    |           |            |  "ppl"   |    apply    |    example    |            |         |     n      |             |    d     |         |
 |   s    |     r     |   should   |          |  something  |    support    |  similar   |         |  separate  |   "sion"    |    d     |         |
-|   t    |     f     |   though   |          |    just     |    through    |     z      |         |     n      |   "tion"    | thought  |         |
+|   t    |     z     |   though   |          |    just     |    through    |            |         |     n      |   "tion"    | thought  |         |
 |   v    | validate  | everything |          |   improve   |    version    |            |         |   worse    |   resolve   |          |         |
 |   w    |  always   |   wasn't   |          |    knew     |   otherwise   |   switch   |         |    why     |      s      |    x     |         |
 |   x    |     r     |     h      |          |   except    |    explain    |  exclude   |         |    exit    |      w      | explicit |         |
@@ -401,7 +401,7 @@ Cell = what to emit.
 | enter  |           |            |          |             |               |            |         |    and     |     the     |  [bspc]  |         |
 |   ,    |           |            |          |             |               |            |         |  " and "   |   " but "   |          |         |
 |  spc   |           |            | [dotSpc] |             |               |            |         |    and     |     the     |  [bspc]  |         |
-|   r    |  migrate  |  address   |          |    merge    |   probably    | important  |         |  approval  | instruction |    x     |         |
+|   r    |     f     |  address   |          |    merge    |   probably    | important  |         |  approval  | instruction |    x     |         |
 
 ## Adaptive keys
 
@@ -442,7 +442,6 @@ Cell = what to emit.
 |     r     |   x   |   f    |
 |     s     |   d   |   p    |
 |     s     |   r   |   s    |
-|     t     |   f   |   w    |
 |     t     |   n   |   t    |
 |     u     |   h   |   a    |
 |     w     |   x   |   n    |
@@ -450,7 +449,6 @@ Cell = what to emit.
 |     x     |   r   |   c    |
 |     x     |   w   |   p    |
 |     x     |   y   |   cl  |
-|     y     |   r   |   i    |
 
 ## Cycle
 
