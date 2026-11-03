@@ -621,7 +621,7 @@ static bool process_magic_key_with_context(uint16_t keycode, uint16_t context_ke
                 case KC_N: magic_tap_repeatable(KC_R); break;
                 case KC_R: magic_replace_decode_send_cap_cycle(MAGIC_STRING_M_I_G_R_A_T_E, 'e', MAGIC_STRING_M_I_G_R_A_T_E); /* emits "migrate " */ break;
                 case KC_S: magic_tap_repeatable(KC_R); break;
-                case KC_T: magic_tap_repeatable(KC_F); break;
+                case KC_T: magic_tap_repeatable(KC_Z); break;
                 case KC_V: magic_decode_send_suffix_cycle(MAGIC_STRING_A_L_I_D_A_T_E, 'e', MAGIC_STRING_V_A_L_I_D_A_T_E); /* emits "alidate " -> "validate " */ break;
                 case KC_W: magic_replace_decode_send_cap_cycle(MAGIC_STRING_A_L_W_A_Y_S, 's', MAGIC_CYCLE_NONE); /* emits "always " */ break;
                 case KC_X: magic_tap_repeatable(KC_R); break;
@@ -759,7 +759,6 @@ static bool process_magic_key_with_context(uint16_t keycode, uint16_t context_ke
                 case KC_N: magic_tap_repeatable(KC_P); break;
                 case KC_R: magic_replace_decode_send_cap_cycle(MAGIC_STRING_I_M_P_O_R_T_A_N_T, 't', MAGIC_CYCLE_NONE); /* emits "important " */ break;
                 case KC_S: magic_decode_send_suffix_cycle(MAGIC_STRING_I_M_I_L_A_R, 'r', MAGIC_CYCLE_NONE); /* emits "imilar " -> "similar " */ break;
-                case KC_T: magic_tap_repeatable(KC_Z); break;
                 case KC_W: magic_replace_decode_send_cap_cycle(MAGIC_STRING_S_W_I_T_C_H, 'h', MAGIC_CYCLE_NONE); /* emits "switch " */ break;
                 case KC_X: magic_replace_decode_send_cap_cycle(MAGIC_STRING_E_X_C_L_U_D_E, 'e', MAGIC_CYCLE_NONE); /* emits "exclude " */ break;
             default:
@@ -915,7 +914,7 @@ bool process_record_generated(uint16_t keycode, keyrecord_t *record) {
             switch (keycode) {
                 case KC_B:
                     switch (adaptive_prev_keycode) {
-                        case KC_L: return tap_adaptive(KC_B, KC_W);
+                        case KC_L: return tap_adaptive(KC_B, KC_K);
                     }
                     break;
                 case KC_C:
@@ -943,7 +942,6 @@ bool process_record_generated(uint16_t keycode, keyrecord_t *record) {
                         case KC_D: return tap_adaptive(KC_F, KC_D);
                         case KC_G: return tap_adaptive(KC_F, KC_L);
                         case KC_R: return tap_adaptive(KC_F, KC_R);
-                        case KC_T: return tap_adaptive(KC_F, KC_W);
                     }
                     break;
                 case KC_H:
@@ -980,7 +978,6 @@ bool process_record_generated(uint16_t keycode, keyrecord_t *record) {
                         case KC_N: return tap_adaptive(KC_R, KC_G);
                         case KC_S: return tap_adaptive(KC_R, KC_S);
                         case KC_X: return tap_adaptive(KC_R, KC_C);
-                        case KC_Y: return tap_adaptive(KC_R, KC_I);
                     }
                     break;
                 case KC_T:
