@@ -24,7 +24,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parents[2]))
-from feel import (
+from scripts.feel import (
     LAYOUT,
     MAGIC_POSITIONS,
     feel_score,

@@ -401,7 +401,7 @@ Cell = what to emit.
 | enter  |           |            |          |             |               |            |         |    and     |     the     |  [bspc]  |         |
 |   ,    |           |            |          |             |               |            |         |  " and "   |   " but "   |          |         |
 |  spc   |           |            | [dotSpc] |             |               |            |         |    and     |     the     |  [bspc]  |         |
-|   r    |     f     |  address   |          |    merge    |   probably    | important  |         |  approval  | instruction |    x     |         |
+|   r    |  migrate  |  address   |          |    merge    |   probably    | important  |         |  approval  | instruction |    x     |         |
 
 ## Adaptive keys
 
@@ -424,7 +424,7 @@ Cell = what to emit.
 |     g     |   t   |   g    |
 |     k     |   h   |   n    |
 |     k     |   y   |   t    |
-|     l     |   b   |   w    |
+|     l     |   b   |   k    |
 |     l     |   h   |   p    |
 |     l     |   r   |   l    |
 |     m     |   h   |   m    |
