@@ -384,17 +384,17 @@ Cell = what to emit.
 |   l    |     r     |     h      |          |  language   |    already    |     b      |         |     n      |      m      |    c     |         |
 |   m    |     r     |     h      |          |  implement  |   multiple    |     v      |         | instrument |   "ment"    |    l     |         |
 |   n    |     r     |     h      |          |    only     |   anything    |     p      |         | understand |    won't    |    x     |         |
-|   p    |           |            |  "ppl"   |    apply    |    example    |            |         |     n      |             |    d     |         |
+|   p    |     f     |            |  "ppl"   |    apply    |    example    |            |         |     n      |             |    d     |         |
 |   s    |     r     |   should   |          |  something  |    support    |  similar   |         |  separate  |   "sion"    |    d     |         |
 |   t    |     z     |   though   |          |    just     |    through    |            |         |     n      |   "tion"    | thought  |         |
 |   v    | validate  | everything |          |   improve   |    version    |            |         |   worse    |   resolve   |          |         |
 |   w    |  always   |   wasn't   |          |    knew     |   otherwise   |   switch   |         |    why     |      s      |    x     |         |
 |   x    |     r     |     h      |          |   except    |    explain    |  exclude   |         |    exit    |      w      | explicit |         |
-|   a    |           |            |    a     |             |               |            |         |            |             |          |         |
-|   e    |           |            |    h     |             |               |            |         |            |             |          |         |
+|   a    |           |            |    a     |      e        |               |            |         |            |             |          |         |
+|   e    |           |            |    h     |             |      u        |            |         |            |             |          |         |
 |   i    |           |            |          |             |               |            |         |            |             |          |         |
 |   h    |           |            |    y     |             |               |            |         |            |             |          |         |
-|   u    |           |            |   "eu"   |             |               |            |         |            |             |          |         |
+|   u    |           |            |    h     |             |               |            |         |            |             |          |         |
 |   o    |           |            |    h     |             |               |            |         |            |             |          |         |
 |   y    |           |            |          |             |               |            |         |            |             |          |         |
 |  tab   |           |            |          |             |               |            |         |    and     |     the     |  [bspc]  |         |
