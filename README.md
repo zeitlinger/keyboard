@@ -390,12 +390,12 @@ Cell = what to emit.
 |   v    | validate  | everything |          |   improve   |    version    |            |         |   worse    |   resolve   |          |         |
 |   w    |  always   |   wasn't   |          |    knew     |   otherwise   |   switch   |         |    why     |      s      |    x     |         |
 |   x    |     r     |     h      |          |   except    |    explain    |  exclude   |         |    exit    |      w      | explicit |         |
-|   a    |           |            |    a     |      e        |               |            |         |            |             |          |         |
+|   a    |           |            |    a     |               |      e        |            |         |            |             |          |         |
 |   e    |           |            |    h     |             |      u        |            |         |            |             |          |         |
 |   i    |           |            |          |             |               |            |         |            |             |          |         |
 |   h    |           |            |    y     |             |               |            |         |            |             |          |         |
 |   u    |           |            |    h     |             |               |            |         |            |             |          |         |
-|   o    |           |            |    h     |             |               |            |         |            |             |          |         |
+|   o    |           |            |    h     |             |               |            |         |     h      |             |    e     |         |
 |   y    |           |            |          |             |               |            |         |            |             |          |         |
 |  tab   |           |            |          |             |               |            |         |    and     |     the     |  [bspc]  |         |
 | enter  |           |            |          |             |               |            |         |    and     |     the     |  [bspc]  |         |
