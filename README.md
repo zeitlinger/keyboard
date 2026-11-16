@@ -194,12 +194,12 @@ Currently unused features:
 |  Nav  |         |         |         |   C-y   |  ⬅️⬅️   |         |         |         |
 |  Nav  |         |         |         |         |         |         |         |         |
 |       | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-|  Nav  |         |         |   C-a   |         |         |   ➕    |         |         |
+|  Nav  |         |         |   C-a   |         |         |    +    |         |         |
 |  Nav  |         |         |   💎    |         |         |   💎    |         |         |
 |  Nav  |         |         |   C-d   |         |         |  ⬇️⬇️   |         |         |
 |  Nav  |         |         |         |         |         |         |         |         |
 |       | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-|  Nav  |         |  CS-n   |         |         |         |         |   ➖    |         |
+|  Nav  |         |  CS-n   |         |         |         |         |    -    |         |
 |  Nav  |         |   💎    |         |         |         |         |   💎    |         |
 |  Nav  |         |   C-k   |         |         |         |         |  ⬆️⬆️   |         |
 |  Nav  |         |         |         |         |         |         |         |         |
@@ -488,8 +488,6 @@ Exact-match symbol tokens such as `#g`, `#G`, and `#GL` must be declared here.
 | ⬆️⬆️    | KC_PGUP                       |
 | ➡️      | KC_RIGHT                      |
 | ➡️➡️    | KC_END                        |
-| ➖      | KC_KP_MINUS                   |
-| ➕      | KC_KP_PLUS                    |
 | ins     | KC_INS                        |
 | del     | KC_DEL                        |
 | spc     | KC_SPC                        |
