@@ -369,7 +369,7 @@ Cell = what to emit.
 - `[name]` bracket tokens invoke named handlers. `[dotSpc]` = BS + `.` then one-shot shift.
   In the `suffix` row, `[next]` replaces the current word with the next item
   from the `Cycle` table while keeping suffix mode active.
-- Row "r" is reserved for future use.  
+- Row "r" is reserved for future use.
 - Orderded by hand - thumbs last.
 
 | Magic  |  magic_a  |  magic_b   | magic_c  |   magic_d   |    magic_e    |  magic_f   | magic_g |  magic_h   |   magic_i   | magic_j  | magic_k |
@@ -384,15 +384,15 @@ Cell = what to emit.
 |   l    |     r     |     h      |          |  language   |    already    |     b      |         |     n      |      m      |    c     |         |
 |   m    |     r     |     h      |          |  implement  |   multiple    |     v      |         | instrument |   "ment"    |    l     |         |
 |   n    |     r     |     h      |          |    only     |   anything    |     p      |         | understand |    won't    |    x     |         |
-|   p    |     f     |            |  "ppl"   |    apply    |    example    |            |         |     n      |             |    d     |         |
+|   p    |     f     |            |          |    apply    |    example    |            |         |     n      |    "ppl"    |    d     |         |
 |   s    |     r     |   should   |          |  something  |    support    |  similar   |         |  separate  |   "sion"    |    d     |         |
 |   t    |     z     |   though   |          |    just     |    through    |            |         |     n      |   "tion"    | thought  |         |
 |   v    | validate  | everything |          |   improve   |    version    |            |         |   worse    |   resolve   |          |         |
-|   w    |  always   |   wasn't   |          |    knew     |   otherwise   |   switch   |         |    why     |      s      |    x     |         |
+|   w    |  always   |   wasn't   |          |    knew     |   wouldn't    |   switch   |         |    why     |      s      |    x     |         |
 |   x    |     r     |     h      |          |   except    |    explain    |  exclude   |         |    exit    |      w      | explicit |         |
-|   a    |           |            |    a     |               |      e        |            |         |            |             |          |         |
-|   e    |           |            |    h     |             |      u        |            |         |            |             |          |         |
-|   i    |           |            |          |             |               |            |         |            |             |          |         |
+|   a    |           |            |    a     |             |       e       |            |         |            |             |          |         |
+|   e    |           |            |    h     |             |       u       |            |         |            |             |          |         |
+|   i    |   I'll    |    I've    |          |             |               |    I'd     |         |            |    we're    |          |         |
 |   h    |           |            |    y     |             |               |            |         |            |             |          |         |
 |   u    |           |            |    h     |             |               |            |         |            |             |          |         |
 |   o    |           |            |    h     |             |               |            |         |     h      |             |    e     |         |
@@ -412,7 +412,6 @@ Cell = what to emit.
 |     b     |   h   |   b    |
 |     c     |   d   |   c    |
 |     c     |   n   |   k    |
-|     d     |   c   |   v    |
 |     d     |   f   |   d    |
 |     d     |   h   |   g    |
 |     e     |   h   |   e    |
@@ -448,7 +447,7 @@ Cell = what to emit.
 |     x     |   h   |   pl   |
 |     x     |   r   |   c    |
 |     x     |   w   |   p    |
-|     x     |   y   |   cl  |
+|     x     |   y   |   cl   |
 
 ## Cycle
 
