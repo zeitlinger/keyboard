@@ -95,10 +95,10 @@ const uint16_t PROGMEM C_NAV_CKC_K_combo[] = {KC_F, KC_C, COMBO_END};
 const uint16_t PROGMEM C_NAV_CKC_Y_combo[] = {KC_T, KC_D, COMBO_END};
 const uint16_t PROGMEM C_NAV_KC_END_combo[] = {KC_H, MO(_LEFT), COMBO_END};
 const uint16_t PROGMEM C_NAV_KC_HOME_combo[] = {KC_U, KC_A, COMBO_END};
-const uint16_t PROGMEM C_NAV_KC_KP_MINUS_combo[] = {MAGIC_B, KC_I, COMBO_END};
-const uint16_t PROGMEM C_NAV_KC_KP_PLUS_combo[] = {KC_E, MAGIC_A, COMBO_END};
+const uint16_t PROGMEM C_NAV_KC_MINUS_combo[] = {MAGIC_B, KC_I, COMBO_END};
 const uint16_t PROGMEM C_NAV_KC_PGDN_combo[] = {KC_O, KC_E, COMBO_END};
 const uint16_t PROGMEM C_NAV_KC_PGUP_combo[] = {KC_Y, KC_I, COMBO_END};
+const uint16_t PROGMEM C_NAV_KC_PLUS_combo[] = {KC_E, MAGIC_A, COMBO_END};
 const uint16_t PROGMEM C_NAV_RCSKC_N_combo[] = {KC_X, KC_C, COMBO_END};
 const uint16_t PROGMEM C_NAV_RCSKC_V_combo[] = {KC_T, DEAD3, COMBO_END};
 const uint16_t PROGMEM C_NUM_AKC_F1_combo[] = {KC_N, KC_W, COMBO_END};
@@ -205,10 +205,10 @@ enum combos {
     C_NAV_CKC_Y,
     C_NAV_KC_END,
     C_NAV_KC_HOME,
-    C_NAV_KC_KP_MINUS,
-    C_NAV_KC_KP_PLUS,
+    C_NAV_KC_MINUS,
     C_NAV_KC_PGDN,
     C_NAV_KC_PGUP,
+    C_NAV_KC_PLUS,
     C_NAV_RCSKC_N,
     C_NAV_RCSKC_V,
     C_NUM_AKC_F1,
@@ -316,10 +316,10 @@ combo_t key_combos[] = {
     [C_NAV_CKC_Y] = COMBO(C_NAV_CKC_Y_combo, C(KC_Y)),
     [C_NAV_KC_END] = COMBO(C_NAV_KC_END_combo, KC_END),
     [C_NAV_KC_HOME] = COMBO(C_NAV_KC_HOME_combo, KC_HOME),
-    [C_NAV_KC_KP_MINUS] = COMBO(C_NAV_KC_KP_MINUS_combo, KC_KP_MINUS),
-    [C_NAV_KC_KP_PLUS] = COMBO(C_NAV_KC_KP_PLUS_combo, KC_KP_PLUS),
+    [C_NAV_KC_MINUS] = COMBO(C_NAV_KC_MINUS_combo, KC_MINUS),
     [C_NAV_KC_PGDN] = COMBO(C_NAV_KC_PGDN_combo, KC_PGDN),
     [C_NAV_KC_PGUP] = COMBO(C_NAV_KC_PGUP_combo, KC_PGUP),
+    [C_NAV_KC_PLUS] = COMBO(C_NAV_KC_PLUS_combo, KC_PLUS),
     [C_NAV_RCSKC_N] = COMBO(C_NAV_RCSKC_N_combo, RCS(KC_N)),
     [C_NAV_RCSKC_V] = COMBO(C_NAV_RCSKC_V_combo, RCS(KC_V)),
     [C_NUM_AKC_F1] = COMBO(C_NUM_AKC_F1_combo, A(KC_F1)),
@@ -466,41 +466,41 @@ void process_combo_event(uint16_t combo_index, bool pressed) {
     if (!pressed) return;
     switch (combo_index) {
     case SUB_12:
-        magic_decode_send(42); clear_last_keycode(); break; // "Qu"
+        magic_decode_send(54); clear_last_keycode(); break; // "Qu"
     case SUB_13:
-        magic_decode_send(329); clear_last_keycode(); break; // "gregor.zeitlinger@grafana.com"
+        magic_decode_send(335); clear_last_keycode(); break; // "gregor.zeitlinger@grafana.com"
     case SUB_14:
-        magic_decode_send(826); clear_last_keycode(); break; // "zeitlinger"
+        magic_decode_send(854); clear_last_keycode(); break; // "zeitlinger"
     case SUB_15:
-        magic_decode_send(833); clear_last_keycode(); break; // "zeitlinger@gmail.com"
+        magic_decode_send(861); clear_last_keycode(); break; // "zeitlinger@gmail.com"
     case SUB_16:
-        magic_decode_send(325); clear_last_keycode(); break; // "gregor"
+        magic_decode_send(331); clear_last_keycode(); break; // "gregor"
     case SUB_17:
-        magic_decode_send(350); clear_last_keycode(); break; // "gregor@zeitlinger.de"
+        magic_decode_send(356); clear_last_keycode(); break; // "gregor@zeitlinger.de"
     case SUB_18:
-        magic_decode_send(37); clear_last_keycode(); break; // "LGTM"
+        magic_decode_send(49); clear_last_keycode(); break; // "LGTM"
     case SUB_1:
-        magic_decode_send(805); clear_last_keycode(); break; // "wl"
+        magic_decode_send(826); clear_last_keycode(); break; // "wl"
     case SUB_10:
-        magic_decode_send(823); clear_last_keycode(); break; // "yr"
+        magic_decode_send(851); clear_last_keycode(); break; // "yr"
     case SUB_11:
-        magic_decode_send(636); clear_last_keycode(); break; // "qu"
+        magic_decode_send(642); clear_last_keycode(); break; // "qu"
     case SUB_2:
-        magic_decode_send(748); clear_last_keycode(); break; // "uh"
+        magic_decode_send(765); clear_last_keycode(); break; // "uh"
     case SUB_3:
-        magic_decode_send(565); clear_last_keycode(); break; // "oe"
+        magic_decode_send(571); clear_last_keycode(); break; // "oe"
     case SUB_4:
-        magic_decode_send(52); clear_last_keycode(); break; // "ae"
+        magic_decode_send(62); clear_last_keycode(); break; // "ae"
     case SUB_5:
-        magic_decode_send(202); clear_last_keycode(); break; // "eh"
+        magic_decode_send(207); clear_last_keycode(); break; // "eh"
     case SUB_6:
-        magic_decode_send(32); clear_last_keycode(); break; // "I'm "
+        magic_decode_send(39); clear_last_keycode(); break; // "I'm "
     case SUB_7:
-        magic_decode_send(383); clear_last_keycode(); break; // "hy"
+        magic_decode_send(392); clear_last_keycode(); break; // "hy"
     case SUB_8:
-        magic_decode_send(228); clear_last_keycode(); break; // "eu"
+        magic_decode_send(234); clear_last_keycode(); break; // "eu"
     case SUB_9:
-        magic_decode_send(575); clear_last_keycode(); break; // "oh"
+        magic_decode_send(581); clear_last_keycode(); break; // "oh"
     case C_BASE_KC_B: combo_tap_logical(combo_active_layer() == _LEFT ? S(KC_B) : KC_B); break;
     case C_BASE_KC_G: combo_tap_logical(combo_active_layer() == _LEFT ? S(KC_G) : KC_G); break;
     case C_BASE_KC_K: combo_tap_logical(combo_active_layer() == _LEFT ? S(KC_K) : KC_K); break;
