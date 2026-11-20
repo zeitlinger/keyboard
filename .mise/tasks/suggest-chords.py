@@ -10,7 +10,6 @@ import sys
 import tempfile
 from pathlib import Path
 
-
 ROOT = Path(__file__).parents[2]
 MERGE = ROOT / "scripts" / "merge_word_lists.py"
 RANK = ROOT / "scripts" / "find_available_chords.py"

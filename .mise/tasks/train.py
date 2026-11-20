@@ -14,7 +14,7 @@ import json
 import re
 import sys
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from rich.console import Console
@@ -127,13 +127,11 @@ def has_interactive_input() -> bool:
 
 
 def now_iso() -> str:
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 def days_since(iso: str) -> float:
-    return (
-        datetime.now(timezone.utc) - datetime.fromisoformat(iso)
-    ).total_seconds() / 86400
+    return (datetime.now(UTC) - datetime.fromisoformat(iso)).total_seconds() / 86400
 
 
 def canonical_trigger(row: str, column: str) -> str:

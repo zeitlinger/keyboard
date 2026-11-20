@@ -13,7 +13,6 @@ import re
 from collections import Counter
 from pathlib import Path
 
-
 ROOT = Path(__file__).parent.parent
 README = ROOT / "README.md"
 DEFAULT_ROOT = Path.home() / "source"

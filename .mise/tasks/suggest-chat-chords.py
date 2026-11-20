@@ -10,7 +10,6 @@ import sys
 import tempfile
 from pathlib import Path
 
-
 ROOT = Path(__file__).parents[2]
 EXTRACT_CHAT = ROOT / "scripts" / "extract_local_chat_words.py"
 EXTRACT_SOURCE = ROOT / "scripts" / "extract_source_words.py"

@@ -11,8 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parents[2]))
 
-from scripts.find_available_chords import main  # noqa: E402
-
+from scripts.find_available_chords import main
 
 if __name__ == "__main__":
     main()

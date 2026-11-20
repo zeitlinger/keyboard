@@ -10,8 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parents[2]))
 
-from scripts.extract_github_words import main  # noqa: E402
-
+from scripts.extract_github_words import main
 
 if __name__ == "__main__":
     main()

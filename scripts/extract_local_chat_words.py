@@ -19,7 +19,6 @@ from wordfreq import word_frequency
 
 from scripts.extract_source_words import current_magic_words
 
-
 ROOT = Path(__file__).parent.parent
 README = ROOT / "README.md"
 DEFAULT_OUTPUT = ROOT / "local_chat_words.tsv"
@@ -66,7 +65,7 @@ INSTRUCTION_HINTS = (
     "This file provides agent guidance for working in this repository.",
 )
 PACKAGE_TOKEN_RE = re.compile(r"\b[a-z0-9][a-z0-9.+-]{2,}\b")
-PROSE_WORD_RE = re.compile(r"\b[a-z]+(?:'[a-z]+)?\b", re.I)
+PROSE_WORD_RE = re.compile(r"\b[a-z]+(?:'[a-z]+)?\b", re.IGNORECASE)
 STOP_WORDS = {
     "a",
     "an",

@@ -24,15 +24,15 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parents[2]))
+from wordfreq import word_frequency
+
 from scripts.feel import (
     LAYOUT,
     MAGIC_POSITIONS,
+    actual_keystrokes,
     feel_score,
     load_adaptives,
-    actual_keystrokes,
 )
-
-from wordfreq import word_frequency
 
 README = Path(__file__).parents[2] / "README.md"
 

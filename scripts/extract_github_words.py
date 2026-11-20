@@ -21,7 +21,6 @@ from pathlib import Path
 
 from scripts.extract_source_words import current_magic_words
 
-
 ROOT = Path(__file__).parent.parent
 README = ROOT / "README.md"
 DEFAULT_OUTPUT = ROOT / "github_words.tsv"

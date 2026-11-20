@@ -16,18 +16,18 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parents[2]))
 from scripts.feel import (
-    LAYOUT,
     COMBO_KEYS,
+    LAYOUT,
     MAGIC_POSITIONS,
-    is_thumb,
-    is_sfb,
-    is_scissors,
-    is_combo_adjacent,
-    is_combo_preceded,
-    is_combo_combo,
-    is_bad,
     feel_score,
-)  # noqa: E402
+    is_bad,
+    is_combo_adjacent,
+    is_combo_combo,
+    is_combo_preceded,
+    is_scissors,
+    is_sfb,
+    is_thumb,
+)
 
 CORPUS = Path.home() / "source/genkey/corpora/shai-iweb.json"
 README = Path(__file__).parents[2] / "README.md"
@@ -835,21 +835,23 @@ def main():
         for trigger, variants in magic_table.items():
             for variant, val in variants.items():
                 if (
-                    len(val) == 1
-                    and val.isalpha()
-                    and (trigger, val) in covered_outputs
+                    (
+                        len(val) == 1
+                        and val.isalpha()
+                        and (trigger, val) in covered_outputs
+                    )
+                    or (
+                        len(val) == 1
+                        and val.isalpha()
+                        and (trigger, val) in orphaned_removed_outputs
+                    )
+                    or (trigger, val) in current_lost_pairs
+                    and (
+                        trigger,
+                        val,
+                    )
+                    not in magic_add
                 ):
-                    magic_remove[(trigger, variant)] = val
-                elif (
-                    len(val) == 1
-                    and val.isalpha()
-                    and (trigger, val) in orphaned_removed_outputs
-                ):
-                    magic_remove[(trigger, variant)] = val
-                elif (trigger, val) in current_lost_pairs and (
-                    trigger,
-                    val,
-                ) not in magic_add:
                     magic_remove[(trigger, variant)] = val
 
         effective_magic_table = {

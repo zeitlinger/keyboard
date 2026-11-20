@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.feel import (  # noqa: E402
+from scripts.feel import (
     COMBO_KEYS,
     LAYOUT,
     MAGIC_POSITIONS,
@@ -33,7 +33,6 @@ from scripts.feel import (  # noqa: E402
     load_adaptives,
     plain_typing_effort,
 )
-
 
 DEFAULT_OLD_CHORD_REF = "21f2800^"
 LETTER_ROWS = [chr(code) for code in range(ord("a"), ord("z") + 1)]

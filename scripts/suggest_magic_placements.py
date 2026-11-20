@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from feel import load_adaptives
+
 from scripts.find_available_chords import (
     LETTER_ROWS,
     README,
