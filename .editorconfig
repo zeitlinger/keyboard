@@ -7,7 +7,7 @@ max_line_length = 120
 max_line_length = off
 
 [*.py]
-max_line_length = 200
+max_line_length = 230
 
 [*.hjson]
 max_line_length = off

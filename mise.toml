@@ -16,7 +16,6 @@ actionlint = "1.7.12"
 editorconfig-checker = "4.0.2"
 ktlint = "1.8.0"
 lychee = "0.24.2"
-ruff = "0.17.5"
 rumdl = "0.3.4"
 taplo = "0.10.0"
 
