@@ -468,39 +468,39 @@ void process_combo_event(uint16_t combo_index, bool pressed) {
     case SUB_12:
         magic_decode_send(54); clear_last_keycode(); break; // "Qu"
     case SUB_13:
-        magic_decode_send(335); clear_last_keycode(); break; // "gregor.zeitlinger@grafana.com"
+        magic_decode_send(343); clear_last_keycode(); break; // "gregor.zeitlinger@grafana.com"
     case SUB_14:
-        magic_decode_send(854); clear_last_keycode(); break; // "zeitlinger"
+        magic_decode_send(867); clear_last_keycode(); break; // "zeitlinger"
     case SUB_15:
-        magic_decode_send(861); clear_last_keycode(); break; // "zeitlinger@gmail.com"
+        magic_decode_send(874); clear_last_keycode(); break; // "zeitlinger@gmail.com"
     case SUB_16:
-        magic_decode_send(331); clear_last_keycode(); break; // "gregor"
+        magic_decode_send(339); clear_last_keycode(); break; // "gregor"
     case SUB_17:
-        magic_decode_send(356); clear_last_keycode(); break; // "gregor@zeitlinger.de"
+        magic_decode_send(364); clear_last_keycode(); break; // "gregor@zeitlinger.de"
     case SUB_18:
         magic_decode_send(49); clear_last_keycode(); break; // "LGTM"
     case SUB_1:
-        magic_decode_send(826); clear_last_keycode(); break; // "wl"
+        magic_decode_send(834); clear_last_keycode(); break; // "wl"
     case SUB_10:
-        magic_decode_send(851); clear_last_keycode(); break; // "yr"
+        magic_decode_send(864); clear_last_keycode(); break; // "yr"
     case SUB_11:
-        magic_decode_send(642); clear_last_keycode(); break; // "qu"
+        magic_decode_send(655); clear_last_keycode(); break; // "qu"
     case SUB_2:
-        magic_decode_send(765); clear_last_keycode(); break; // "uh"
+        magic_decode_send(777); clear_last_keycode(); break; // "uh"
     case SUB_3:
-        magic_decode_send(571); clear_last_keycode(); break; // "oe"
+        magic_decode_send(579); clear_last_keycode(); break; // "oe"
     case SUB_4:
         magic_decode_send(62); clear_last_keycode(); break; // "ae"
     case SUB_5:
-        magic_decode_send(207); clear_last_keycode(); break; // "eh"
+        magic_decode_send(211); clear_last_keycode(); break; // "eh"
     case SUB_6:
         magic_decode_send(39); clear_last_keycode(); break; // "I'm "
     case SUB_7:
-        magic_decode_send(392); clear_last_keycode(); break; // "hy"
+        magic_decode_send(401); clear_last_keycode(); break; // "hy"
     case SUB_8:
-        magic_decode_send(234); clear_last_keycode(); break; // "eu"
+        magic_decode_send(238); clear_last_keycode(); break; // "eu"
     case SUB_9:
-        magic_decode_send(581); clear_last_keycode(); break; // "oh"
+        magic_decode_send(589); clear_last_keycode(); break; // "oh"
     case C_BASE_KC_B: combo_tap_logical(combo_active_layer() == _LEFT ? S(KC_B) : KC_B); break;
     case C_BASE_KC_G: combo_tap_logical(combo_active_layer() == _LEFT ? S(KC_G) : KC_G); break;
     case C_BASE_KC_K: combo_tap_logical(combo_active_layer() == _LEFT ? S(KC_K) : KC_K); break;

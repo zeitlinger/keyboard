@@ -377,18 +377,18 @@ Cell = what to emit.
 | suffix |    ed     |     ?      |          |     n't     |       s       |            |    ,    |   [next]   |    "the"    |  [bspc]  |   ly    |
 |   c    |  "'ll "   |   "'ve "   |          |   "n't "    |     "'s "     |   "'d "    |         |     n      |   "'re "    |    d     |         |
 |   b    |  disable  |     h      |          |  possible   | observability |            |         |   become   |   because   |    d     |         |
-|   d    |     f     |     h      |          |    don't    |     does      | difficulty |         |   didn't   |   doesn't   |    c     |         |
+|   d    |     f     |     h      |          |    don't    |     does      | difficulty |         |   didn't   |   doesn't   |          |         |
 |   f    | confusing |     h      |          | performance |    before     |            |         |  focused   |  following  |    d     |         |
 |   g    |     f     |     t      |          |   suggest   |    change     |  generate  |         |    goes    |      m      |    d     |         |
 |   k    |     y     |     h      |          |    think    |   question    |   thanks   |         |   update   |    know     |    x     |         |
-|   l    |     r     |     h      |          |  language   |    already    |     b      |         |     n      |      m      |    c     |         |
-|   m    |     r     |     h      |          |  implement  |   multiple    |     v      |         | instrument |   "ment"    |    l     |         |
+|   l    |     r     |     h      |          |    reply    |    already    |     b      |         |     n      |      m      |    c     |         |
+|   m    |     r     |     h      |          |  implement  |    migrate    |     v      |         | instrument |   "ment"    |    l     |         |
 |   n    |     r     |     h      |          |    only     |   anything    |     p      |         | understand |    won't    |    x     |         |
-|   p    |     f     |            |          |    apply    |    example    |            |         |     n      |    "ppl"    |    d     |         |
-|   s    |     r     |   should   |          |  something  |    support    |  similar   |         |  separate  |   "sion"    |    d     |         |
+|   p    |     f     |            |          |    apply    |    upgrade    |  example   |         |     n      |    "ppl"    |    d     |         |
+|   s    |     r     | screenshot |          |   should    |   shouldn't   |  similar   |         | something  |   "sion"    |    d     |         |
 |   t    |     z     |   though   |          |    just     |    through    |            |         |     n      |   "tion"    | thought  |         |
 |   v    | validate  | everything |          |   improve   |    version    |            |         |   worse    |   resolve   |          |         |
-|   w    |  always   |   wasn't   |          |    knew     |   wouldn't    |   switch   |         |    why     |      s      |    x     |         |
+|   w    |  always   |   wasn't   |          |    would    |   wouldn't    |    knew    |         |    why     |      s      |    x     |         |
 |   x    |     r     |     h      |          |   except    |    explain    |  exclude   |         |    exit    |      w      | explicit |         |
 |   a    |           |            |    a     |             |       e       |            |         |            |             |          |         |
 |   e    |           |            |    h     |             |       u       |            |         |            |             |          |         |
@@ -401,7 +401,7 @@ Cell = what to emit.
 | enter  |           |            |          |             |               |            |         |    and     |     the     |  [bspc]  |         |
 |   ,    |           |            |          |             |               |            |         |  " and "   |   " but "   |          |         |
 |  spc   |           |            | [dotSpc] |             |               |            |         |    and     |     the     |  [bspc]  |         |
-|   r    |  migrate  |  address   |          |    merge    |   probably    | important  |         |  approval  | instruction |    x     |         |
+|   r    |  require  |  address   |          |    merge    |   probably    | important  |         |  approve   | instruction |    x     |         |
 
 ## Adaptive keys
 
@@ -466,10 +466,11 @@ trailing auto-space.
 | implement  | implementation  |
 | instrument | instrumentation |
 |    know    |    knowledge    |
+|    knew    |      known      |
 |  migrate   |    migration    |
 |  possible  |   impossible    |
+|  require   |   requirement   |
 |  resolve   |   resolution    |
-|  separate  |   separation    |
 |   thanks   |    thank you    |
 |  validate  |   validation    |
 |   worse    |      worst      |
