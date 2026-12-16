@@ -6,7 +6,7 @@ target/
 chord_stats.json
 __pycache__/
 .codex
-magic_stats.json
+magic_stats.json*
 *_words.tsv
 flash.log
 

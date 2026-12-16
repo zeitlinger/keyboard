@@ -385,10 +385,10 @@ Cell = what to emit.
 |   m    |     r     |     h      |          |  implement  |    migrate    |     v      |         | instrument |   "ment"    |    l     |         |
 |   n    |     r     |     h      |          |    only     |   anything    |     p      |         | understand |    won't    |    x     |         |
 |   p    |     f     |            |          |    apply    |    upgrade    |  example   |         |     n      |    "ppl"    |    d     |         |
-|   s    |     r     | screenshot |          |   should    |   shouldn't   |  similar   |         | something  |   "sion"    |    d     |         |
+|   s    |     r     | screenshot |          |   should    |               |  similar   |         | something  |   "sion"    |    d     |         |
 |   t    |     z     |   though   |          |    just     |    through    |            |         |     n      |   "tion"    | thought  |         |
 |   v    | validate  | everything |          |   improve   |    version    |            |         | management |   resolve   |          |         |
-|   w    |  always   |   wasn't   |          |    would    |   wouldn't    |    knew    |         |    why     |      s      |    x     |         |
+|   w    |  always   |   wasn't   |          |    would    |               |    knew    |         |    why     |      s      |    x     |         |
 |   x    |     r     |     h      |          |   except    |    explain    |  exclude   |         |    exit    |      w      | explicit |         |
 |   a    |           |            |    a     |             |       e       |            |         |            |             |          |         |
 |   e    |           |            |    h     |             |       u       |            |         |            |             |          |         |
@@ -464,6 +464,7 @@ trailing auto-space.
 |  explain   |   explanation   |
 |  generate  |   generation    |
 | implement  | implementation  |
+|  improve   |   improvement   |
 | instrument | instrumentation |
 |    know    |    knowledge    |
 |    knew    |      known      |
