@@ -381,13 +381,13 @@ Cell = what to emit.
 |   f    | confusing |     h      |          | performance |    before     |            |         |  focused   |  following  |    d     |         |
 |   g    |     f     |     t      |          |   suggest   |    change     |  generate  |         |    goes    |      m      |    d     |         |
 |   k    |     y     |     h      |          |    think    |   question    |   thanks   |         |   update   |    know     |    x     |         |
-|   l    |     r     |     h      |          |    reply    |    already    |     b      |         |     n      |      m      |    c     |         |
+|   l    |     r     |     h      |          |  language   |    already    |     b      |         |     n      |      m      |    c     |         |
 |   m    |     r     |     h      |          |  implement  |    migrate    |     v      |         | instrument |   "ment"    |    l     |         |
 |   n    |     r     |     h      |          |    only     |   anything    |     p      |         | understand |    won't    |    x     |         |
 |   p    |     f     |            |          |    apply    |    upgrade    |  example   |         |     n      |    "ppl"    |    d     |         |
 |   s    |     r     | screenshot |          |   should    |   shouldn't   |  similar   |         | something  |   "sion"    |    d     |         |
 |   t    |     z     |   though   |          |    just     |    through    |            |         |     n      |   "tion"    | thought  |         |
-|   v    | validate  | everything |          |   improve   |    version    |            |         |   worse    |   resolve   |          |         |
+|   v    | validate  | everything |          |   improve   |    version    |            |         | management |   resolve   |          |         |
 |   w    |  always   |   wasn't   |          |    would    |   wouldn't    |    knew    |         |    why     |      s      |    x     |         |
 |   x    |     r     |     h      |          |   except    |    explain    |  exclude   |         |    exit    |      w      | explicit |         |
 |   a    |           |            |    a     |             |       e       |            |         |            |             |          |         |
@@ -401,7 +401,7 @@ Cell = what to emit.
 | enter  |           |            |          |             |               |            |         |    and     |     the     |  [bspc]  |         |
 |   ,    |           |            |          |             |               |            |         |  " and "   |   " but "   |          |         |
 |  spc   |           |            | [dotSpc] |             |               |            |         |    and     |     the     |  [bspc]  |         |
-|   r    |  require  |  address   |          |    merge    |   probably    | important  |         |  approve   | instruction |    x     |         |
+|   r    |  require  |  address   |          |    merge    |     reply     | important  |         |  approve   | instruction |    x     |         |
 
 ## Adaptive keys
 
@@ -473,7 +473,6 @@ trailing auto-space.
 |  resolve   |   resolution    |
 |   thanks   |    thank you    |
 |  validate  |   validation    |
-|   worse    |      worst      |
 
 ## Symbols
 
