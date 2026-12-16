@@ -391,13 +391,13 @@ Cell = what to emit.
 |   n    |     r     |     h      |          |   only    |  anything  |       p       |         | understand |    won't    |    x     |         |
 |   p    |     f     |   people   |          |   apply   |  upgrade   |    example    |         |     n      |    "ppl"    |    d     |         |
 |   s    |     r     | screenshot |          |  should   |   thread   |    similar    |         | something  |   "sion"    |    d     |         |
-|   t    |     z     |   though   |          |   just    |  through   |               |         |     n      |   "tion"    | thought  |         |
-|   v    | validate  | everything |          |  improve  |  version   | observability |         |  migrate   |   resolve   |          |         |
-|   w    |  always   |            |          |   would   |    work    |   following   |         |    why     |      s      |    x     |         |
+|   t    |     z     |   though   |          |   just    |  through   | observability |         |     n      |   "tion"    | thought  |         |
+|   v    |   I'll    |    I've    |          |  improve  |  resolve   |      I'd      |         |  migrate   |    we're    | validate |         |
+|   w    |  always   |  version   |          |   would   |    work    |   following   |         |    why     |      s      |    x     |         |
 |   x    |     r     |     h      |          |  except   |  explain   |    exclude    |         |    exit    |      w      | explicit |         |
 |   a    |           |            |    a     |           |     e      |               |         |            |             |          |         |
 |   e    |           |            |    h     |           |     u      |               |         |            |             |          |         |
-|   i    |   I'll    |    I've    |          |           |            |      I'd      |         |            |    we're    |          |         |
+|   i    |           |            |          |           |            |               |         |            |             |          |         |
 |   h    |           |            |    y     |           |            |               |         |            |             |          |         |
 |   u    |           |            |    h     |           |            |               |         |            |             |          |         |
 |   o    |           |            |    h     |           |            |               |         |     h      |             |    e     |         |
@@ -462,6 +462,7 @@ trailing auto-space.
 
 |   Cycle    |      next       |
 | :--------: | :-------------: |
+|  anything  |   everything    |
 |  approve   |    approval     |
 |   become   |     became      |
 |  disable   |     enable      |
