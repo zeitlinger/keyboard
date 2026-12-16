@@ -357,6 +357,11 @@ Cell = what to emit.
   `suffix` row; the `ing` key also works with vowel-drop. `.` exits with
   one-shot shift, `,` exits without shift. Bare words may append, strip the
   repeated prefix letter, or do `⌫ + word`, depending on the preceding key.
+  For shortcut suffixes, spelling heuristics handle `reply` → `replies` and
+  `replied`, `address` → `addresses`, and `possible` → `possibly`; existing
+  `merge` → `merged` behavior is unchanged. Vowel+y words are unaffected.
+  These are spelling heuristics for these shortcuts only, not general English
+  plural or past-tense rules.
 - Quoted strings (literal — no auto-space, no suffix state):
   - Preceding key is a letter and cell starts with it → strip prefix. `b` + `"because"` emits `ecause`, yielding `because`.
   - Preceding key is a letter and cell does *not* start with it → `⌫ + cell`.

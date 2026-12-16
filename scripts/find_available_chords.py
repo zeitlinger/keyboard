@@ -654,10 +654,21 @@ def construct_magic_suffix_output(base: str, suffix: str) -> str | None:
     suffix = suffix.strip().lower()
     if not base or not suffix:
         return None
+    consonants = "bcdfghjklmnpqrstvwxyz"
+    consonant_y = len(base) > 1 and base.endswith("y") and base[-2] in consonants
     if suffix == "ed":
+        if consonant_y:
+            return f"{base[:-1]}ied"
         if base.endswith("e"):
             return f"{base[:-1]}ed"
         return f"{base}ed"
+    if suffix == "s":
+        if consonant_y:
+            return f"{base[:-1]}ies"
+        if base.endswith(("s", "x", "sh", "ch")):
+            return f"{base}es"
+    if suffix == "ly" and base.endswith("le") and len(base) > 2 and base[-3] in consonants:
+        return f"{base[:-2]}ly"
     if suffix in {".", ",", "?"}:
         return f"{base}{suffix}"
     return f"{base}{suffix}"

@@ -37,12 +37,19 @@ const uint32_t PROGMEM unicode_map[] = {
 // interpreted as a suffix chain (ed/ly/s/n't/ing) or exit (./,).
 static bool suffix_active = false;
 static char last_magic_char = 0;
+// Marks suffix endings whose spelling needs a shortcut-specific adjustment.
+#define SUFFIX_SPECIAL_ENDING 0x80
+static bool suffix_special_ending = false;
 static uint16_t suffix_cycle_offset = UINT16_MAX;
 static bool suffix_cycle_capitalize = false;
 static uint8_t suffix_cycle_common_prefix_length = 0;
+static inline void set_magic_ending(uint8_t ending) {
+    last_magic_char = ending & ~SUFFIX_SPECIAL_ENDING;
+    suffix_special_ending = (ending & SUFFIX_SPECIAL_ENDING) != 0;
+}
 static inline void set_suffix_state(char c) {
     suffix_active = true;
-    last_magic_char = c;
+    set_magic_ending((uint8_t)c);
     suffix_cycle_offset = UINT16_MAX;
     suffix_cycle_capitalize = false;
 #ifdef TRACE_LOGIC
@@ -276,7 +283,7 @@ static bool process_suffix(uint16_t keycode, keyrecord_t *record) {
             tap_code16(KC_BSPC);
         }
         tap_ing(); tap_code16(KC_SPC);
-        last_magic_char = 'g';
+        set_magic_ending('g');
         clear_suffix_cycle_state();
         return false;
     default:

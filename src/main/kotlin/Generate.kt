@@ -35,7 +35,6 @@ private data class CycleEntry(
     val currentOffset: Int,
     val nextOffset: Int,
     val commonPrefixLength: Int,
-    val nextLastChar: Char,
 )
 
 private data class CycleData(
@@ -344,12 +343,34 @@ private fun magicSuffixStatements(suffix: String): String {
         "ed" -> {
             """
             tap_code16(KC_BSPC);
-            if (last_magic_char == 'e') {
-                tap_code16(KC_D); tap_code16(KC_SPC);
-            } else {
-                tap_code16(KC_E); tap_code16(KC_D); tap_code16(KC_SPC);
+            if (last_magic_char == 'y' && suffix_special_ending) {
+                tap_code16(KC_BSPC); tap_code16(KC_I); tap_code16(KC_E);
+            } else if (last_magic_char != 'e') { tap_code16(KC_E); }
+            tap_code16(KC_D); tap_code16(KC_SPC);
+            set_magic_ending('d'); clear_suffix_cycle_state();
+            """.trimIndent()
+        }
+
+        "s" -> {
+            """
+            tap_code16(KC_BSPC);
+            if (last_magic_char == 'y' && suffix_special_ending) {
+                tap_code16(KC_BSPC); tap_code16(KC_I); tap_code16(KC_E);
+            } else if (last_magic_char == 's' || last_magic_char == 'x' || (last_magic_char == 'h' && suffix_special_ending)) {
+                tap_code16(KC_E);
             }
-            clear_suffix_cycle_state();
+            tap_code16(KC_S); tap_code16(KC_SPC);
+            set_magic_ending('s'); clear_suffix_cycle_state();
+            """.trimIndent()
+        }
+
+        "ly" -> {
+            """
+            tap_code16(KC_BSPC);
+            if (last_magic_char == 'e' && suffix_special_ending) { tap_code16(KC_BSPC); }
+            else { tap_code16(KC_L); }
+            tap_code16(KC_Y); tap_code16(KC_SPC);
+            set_magic_ending('y' | SUFFIX_SPECIAL_ENDING); clear_suffix_cycle_state();
             """.trimIndent()
         }
 
@@ -357,6 +378,7 @@ private fun magicSuffixStatements(suffix: String): String {
             val taps = suffix.map(::suffixTapStatement).joinToString(" ")
             """
             tap_code16(KC_BSPC); $taps tap_code16(KC_SPC);
+            set_magic_ending(${cSuffixEnding(suffix)});
             clear_suffix_cycle_state();
             """.trimIndent()
         }
@@ -1016,7 +1038,7 @@ private fun magicCommand(
                 } else {
                     output
                 }
-            val suffix = if (quoted) "'\\0'" else "'${str.last()}'"
+            val suffix = if (quoted) "'\\0'" else cSuffixEnding(str)
             val offset = stringOffsetConstants.getValue(emitted)
             val cycleOffset =
                 if (quoted) {
@@ -1318,7 +1340,7 @@ private fun readCycleData(tables: Tables): CycleData {
     return CycleData(
         entries =
             entries.map { (current, next) ->
-                CycleEntry(current, next, -1, -1, -1, next.dropLast(1).last())
+                CycleEntry(current, next, -1, -1, -1)
             },
         outputs = outputs,
         rows = cycleTable.map { row -> row.map(::cycleItem).filter { it.isNotBlank() } },
@@ -1361,7 +1383,7 @@ private fun magicCycleData(
         } else {
             val rows =
                 entries.joinToString(",\n") {
-                    val lastChar = cCharLiteral(it.nextLastChar)
+                    val lastChar = cSuffixEnding(it.next.removeSuffix(" "))
                     val currentOffset = stringOffsetConstants.getValue(it.current)
                     val nextOffset = stringOffsetConstants.getValue(it.next)
                     "    { $currentOffset, $nextOffset, ${it.commonPrefixLength}, $lastChar }"
@@ -1371,7 +1393,7 @@ typedef struct {
     uint16_t current_offset;
     uint16_t next_offset;
     uint8_t common_prefix_length;
-    char next_last_char;
+    uint8_t next_last_char;
 } magic_cycle_entry_t;
 
 static const magic_cycle_entry_t magic_cycle_entries[] = {
@@ -1383,7 +1405,7 @@ $rows
     val lookup =
         if (entries.isEmpty()) {
             """
-static bool magic_cycle_lookup(uint16_t current_offset, uint16_t* next_offset, char* next_last_char) {
+static bool magic_cycle_lookup(uint16_t current_offset, uint16_t* next_offset, uint8_t* next_last_char) {
     (void)current_offset;
     (void)next_offset;
     (void)next_last_char;
@@ -1393,7 +1415,7 @@ static bool magic_cycle_lookup(uint16_t current_offset, uint16_t* next_offset, c
         } else {
             """
 
-static bool magic_cycle_lookup(uint16_t current_offset, uint16_t* next_offset, char* next_last_char) {
+static bool magic_cycle_lookup(uint16_t current_offset, uint16_t* next_offset, uint8_t* next_last_char) {
     int low = 0;
     int high = (int)(sizeof(magic_cycle_entries) / sizeof(magic_cycle_entries[0])) - 1;
     while (low <= high) {
@@ -1422,14 +1444,14 @@ $lookup
 
 #define MAGIC_CYCLE_NONE UINT16_MAX
 
-static inline void set_suffix_word_state(char c, uint16_t cycle_offset, bool capitalize) {
+static inline void set_suffix_word_state(uint8_t ending, uint16_t cycle_offset, bool capitalize) {
     suffix_active = true;
-    last_magic_char = c;
+    set_magic_ending(ending);
     suffix_cycle_offset = cycle_offset;
     suffix_cycle_capitalize = capitalize;
 }
 
-static void magic_decode_send_cap_cycle(uint16_t offset, char suffix, uint16_t cycle_offset) {
+static void magic_decode_send_cap_cycle(uint16_t offset, uint8_t suffix, uint16_t cycle_offset) {
     bool capitalize = magic_capitalize_next;
     if (capitalize) {
         add_oneshot_mods(MOD_BIT(KC_LSFT));
@@ -1442,7 +1464,7 @@ static void magic_decode_send_cap_cycle(uint16_t offset, char suffix, uint16_t c
     magic_capitalize_next = false;
 }
 
-static void magic_decode_send_suffix_cycle(uint16_t offset, char suffix, uint16_t cycle_offset) {
+static void magic_decode_send_suffix_cycle(uint16_t offset, uint8_t suffix, uint16_t cycle_offset) {
     bool capitalize = magic_capitalize_next;
     magic_decode_send(offset);
     magic_remembered_keycode = KC_SPC;
@@ -1450,7 +1472,7 @@ static void magic_decode_send_suffix_cycle(uint16_t offset, char suffix, uint16_
     magic_capitalize_next = false;
 }
 
-static void magic_replace_decode_send_cap_cycle(uint16_t offset, char suffix, uint16_t cycle_offset) {
+static void magic_replace_decode_send_cap_cycle(uint16_t offset, uint8_t suffix, uint16_t cycle_offset) {
     if (magic_context_key_emitted) {
         tap_code16(KC_BSPC);
     }
@@ -1459,7 +1481,7 @@ static void magic_replace_decode_send_cap_cycle(uint16_t offset, char suffix, ui
 
 static bool process_magic_cycle_next(void) {
     uint16_t next_offset = 0;
-    char next_last_char = '\0';
+    uint8_t next_last_char = 0;
     if (suffix_cycle_offset == MAGIC_CYCLE_NONE || !magic_cycle_lookup(suffix_cycle_offset, &next_offset, &next_last_char)) {
         clear_suffix_state();
         return false;
@@ -1500,6 +1522,27 @@ private fun cCharLiteral(value: Char): String =
         '\t' -> "'\\t'"
         else -> "'$value'"
     }
+
+private fun cSuffixEnding(word: String): String {
+    val normalized = word.lowercase()
+    val consonants = "bcdfghjklmnpqrstvwxyz"
+    val special =
+        when {
+            normalized.endsWith(
+                'y',
+            ) && normalized.getOrNull(normalized.lastIndex - 1)?.let { it in consonants } == true -> true
+
+            normalized.endsWith(
+                "le",
+            ) && normalized.getOrNull(normalized.lastIndex - 2)?.let { it in consonants } == true -> true
+
+            normalized.endsWith("sh") || normalized.endsWith("ch") -> true
+
+            else -> false
+        }
+    val last = cCharLiteral(normalized.last())
+    return if (special) "($last | SUFFIX_SPECIAL_ENDING)" else last
+}
 
 private fun commonPrefixLength(
     left: String,
